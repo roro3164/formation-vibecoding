@@ -1,0 +1,715 @@
+<title>Formation Vibecoding — Séance 2 & Programme</title>
+<style>
+  /* Direction : sobre, éditoriale, corporate. Thème clair assumé (demande client). */
+  :root, :root[data-theme="dark"], :root[data-theme="light"] {
+    --paper: #F6F6F4;
+    --ink: #1C2430;
+    --ink-soft: #5B6472;
+    --line: #E1E2E0;
+    --card: #FFFFFF;
+
+    --navy: #1E3A5F;   --navy-soft: #EBF0F6;
+    --steel: #33628C;
+    --teal: #1F6E66;   --teal-soft: #E8F1EF;
+    --wine: #7A3B47;   --wine-soft: #F6ECEE;
+    --slate: #4A5568;  --slate-soft: #EDEFF2;
+    --bronze: #8A6320; --bronze-soft: #F5EFE2;
+    --green: #2E6E45;  --green-soft: #EAF2EC;
+    --bad: #9C3B33;    --bad-soft: #F7ECEA;
+
+    --radius: 6px;
+    color-scheme: light;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--paper); color: var(--ink);
+    font-family: "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+    line-height: 1.6; margin: 0; padding: 0 22px 80px;
+    font-size: 15.5px;
+  }
+  main { max-width: 920px; margin: 0 auto; }
+
+  h1, h2 { font-family: Charter, Georgia, "Times New Roman", serif; font-weight: 600; text-wrap: balance; line-height: 1.18; }
+  h1 { font-size: 2.3rem; margin: 0 0 .35em; letter-spacing: -.01em; }
+  h2 { font-size: 1.5rem; margin: 0; }
+  h3 { font-size: .95rem; font-weight: 600; margin: 1.6em 0 .5em; text-transform: uppercase; letter-spacing: .08em; color: var(--slate); }
+  p { margin: .4em 0 .9em; }
+  section p, section li { max-width: 70ch; }
+
+  .label {
+    font-size: .68rem; font-weight: 600; text-transform: uppercase; letter-spacing: .14em;
+  }
+
+  /* ---------- header ---------- */
+  header.hero {
+    margin: 40px 0 30px; padding: 40px 42px;
+    background: var(--navy); color: #F4F6F9; border-radius: 8px;
+  }
+  header.hero .label { color: #9FB4CC; display: block; margin-bottom: 1em; }
+  header.hero .sub { color: #C4CFDD; max-width: 60ch; font-size: 1rem; margin-bottom: 0; }
+  .hero-meta { display: flex; gap: 26px; flex-wrap: wrap; margin-top: 26px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.18); }
+  .hero-meta div { font-size: .82rem; }
+  .hero-meta .k { color: #9FB4CC; display: block; font-size: .68rem; text-transform: uppercase; letter-spacing: .1em; margin-bottom: 2px; }
+  .hero-meta .v { font-weight: 600; font-variant-numeric: tabular-nums; }
+
+  /* ---------- sommaire ---------- */
+  nav.toc { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 0 4px 6px; }
+  nav.toc a { text-decoration: none; color: var(--ink-soft); font-size: .82rem; font-weight: 600; padding: 4px 0; border-bottom: 2px solid transparent; }
+  nav.toc a:hover, nav.toc a:focus-visible { color: var(--navy); border-bottom-color: var(--navy); }
+
+  /* ---------- sections ---------- */
+  section { margin: 34px 0; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 30px 36px 26px; }
+  .sec-head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 10px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+  .sec-idx { font-family: Charter, Georgia, serif; font-size: 1.6rem; color: var(--line); font-weight: 600; }
+  section .sec-head .label { display: block; margin-bottom: 3px; }
+  section.s-teal .sec-head .label { color: var(--teal); }   section.s-teal .sec-idx { color: var(--teal); }
+  section.s-navy .sec-head .label { color: var(--steel); }  section.s-navy .sec-idx { color: var(--steel); }
+  section.s-wine .sec-head .label { color: var(--wine); }   section.s-wine .sec-idx { color: var(--wine); }
+  section.s-bronze .sec-head .label { color: var(--bronze); } section.s-bronze .sec-idx { color: var(--bronze); }
+  section.s-green .sec-head .label { color: var(--green); }  section.s-green .sec-idx { color: var(--green); }
+
+  /* ---------- cards & grids ---------- */
+  .grid { display: grid; gap: 12px; margin: 16px 0 6px; }
+  .cols-2 { grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); }
+  .cols-3 { grid-template-columns: repeat(auto-fit, minmax(225px, 1fr)); }
+  .card { border-radius: var(--radius); padding: 15px 18px; border: 1px solid var(--line); background: var(--card); }
+  .card h4 { margin: 0 0 .35em; font-size: .93rem; }
+  .card h4 .k { font-size: .66rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; display: block; margin-bottom: 4px; }
+  .card p, .card li { font-size: .87rem; color: var(--ink-soft); margin-bottom: 0; }
+  .t-teal h4 .k { color: var(--teal); } .t-navy h4 .k { color: var(--steel); }
+  .t-wine h4 .k { color: var(--wine); } .t-bronze h4 .k { color: var(--bronze); }
+  .t-slate h4 .k { color: var(--slate); } .t-green h4 .k { color: var(--green); }
+
+  code {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .84em;
+    background: var(--navy-soft); color: var(--navy); border-radius: 4px; padding: 1px 6px;
+  }
+
+  /* ---------- quiz ---------- */
+  details.quiz { border-bottom: 1px solid var(--line); margin: 0; }
+  details.quiz:first-of-type { border-top: 1px solid var(--line); }
+  details.quiz summary {
+    cursor: pointer; padding: 13px 4px; font-weight: 600; font-size: .93rem; list-style: none;
+    display: flex; gap: 14px; align-items: baseline;
+  }
+  details.quiz summary::-webkit-details-marker { display: none; }
+  details.quiz summary .q-num { color: var(--wine); font-weight: 700; font-variant-numeric: tabular-nums; flex-shrink: 0; font-size: .8rem; }
+  details.quiz summary::after { content: "Réponse +"; margin-left: auto; font-size: .7rem; font-weight: 700; color: var(--wine); letter-spacing: .08em; text-transform: uppercase; flex-shrink: 0; }
+  details.quiz[open] summary::after { content: "Masquer −"; }
+  details.quiz .answer { padding: 0 4px 16px 44px; font-size: .89rem; color: var(--ink-soft); max-width: 68ch; margin: 0; }
+
+  /* ---------- flux déploiement ---------- */
+  .flow { display: flex; flex-wrap: wrap; gap: 6px; align-items: stretch; margin: 18px 0 6px; }
+  .flow .step {
+    border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 14px;
+    background: var(--card); min-width: 118px;
+  }
+  .flow .step .tool { font-size: .62rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; display: block; margin-bottom: 3px; color: var(--ink-soft); }
+  .flow .step b { font-size: .88rem; display: block; }
+  .flow .step small { color: var(--ink-soft); font-size: .74rem; }
+  .flow .arr { align-self: center; color: var(--slate); font-weight: 600; padding: 0 2px; }
+  .flow .step.git { border-top: 3px solid var(--wine); }    .flow .step.git .tool { color: var(--wine); }
+  .flow .step.gh  { border-top: 3px solid var(--slate); }   .flow .step.gh .tool { color: var(--slate); }
+  .flow .step.vc  { border-top: 3px solid var(--navy); }    .flow .step.vc .tool { color: var(--steel); }
+  .flow .step.you { border-top: 3px solid var(--teal); }    .flow .step.you .tool { color: var(--teal); }
+  .flow .step.live{ border-top: 3px solid var(--green); background: var(--green-soft); } .flow .step.live .tool { color: var(--green); }
+
+  /* ---------- wireframe ---------- */
+  .wireframe { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; margin: 16px 0; }
+  .wf-row { display: flex; border-bottom: 1px solid var(--line); }
+  .wf-row:last-child { border-bottom: none; }
+  .wf-block { padding: 12px 16px; flex: 1; background: var(--card); }
+  .wf-name { font-weight: 700; font-size: .84rem; }
+  .wf-desc { font-size: .78rem; color: var(--ink-soft); }
+  .wf-header { background: var(--slate-soft); }
+  .wf-hero { padding: 24px 16px; text-align: center; background: var(--navy-soft); } .wf-hero .wf-name { color: var(--navy); }
+  .wf-feat { background: var(--teal-soft); } .wf-feat .wf-name { color: var(--teal); }
+  .wf-cta { background: var(--wine-soft); text-align: center; } .wf-cta .wf-name { color: var(--wine); }
+  .wf-footer { background: var(--ink); } .wf-footer .wf-name, .wf-footer .wf-desc { color: #E8EAEE; }
+  .wf-cols .wf-block + .wf-block { border-left: 1px solid var(--line); }
+
+  /* ---------- tables ---------- */
+  .table-wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: .87rem; margin: 12px 0 6px; }
+  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: .7rem; text-transform: uppercase; letter-spacing: .09em; color: var(--ink-soft); }
+  .swatches { display: flex; gap: 4px; margin-top: 4px; }
+  .sw { width: 22px; height: 14px; border-radius: 3px; border: 1px solid rgba(0,0,0,.12); }
+
+  /* ---------- démos visuelles des tendances ---------- */
+  .demo { height: 92px; border-radius: 5px; margin-bottom: 10px; border: 1px solid var(--line); overflow: hidden; position: relative; }
+  .demo-bento { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: 1fr 1fr; gap: 5px; padding: 7px; background: var(--paper); }
+  .demo-bento div { background: var(--card); border: 1px solid var(--line); border-radius: 4px; }
+  .demo-bento div:first-child { grid-row: span 2; background: var(--navy-soft); border-color: transparent; }
+  .demo-glass { background: linear-gradient(115deg, #35548C, #7A5EA8 60%, #B0688C); display: grid; place-items: center; }
+  .demo-glass span { width: 70%; height: 46px; border-radius: 7px; background: rgba(255,255,255,.22); border: 1px solid rgba(255,255,255,.5); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  .demo-neu { background: #E4E8EF; display: flex; gap: 20px; align-items: center; justify-content: center; }
+  .demo-neu span { width: 44px; height: 44px; border-radius: 12px; background: #E4E8EF; box-shadow: 6px 6px 12px #C3C9D4, -6px -6px 12px #FFFFFF; }
+  .demo-neu span:last-child { border-radius: 50%; box-shadow: inset 5px 5px 9px #C3C9D4, inset -5px -5px 9px #FFFFFF; }
+  .demo-grad { background: radial-gradient(130% 170% at 12% 18%, #2C4E80 0%, #50659E 45%, #8C6E9E 72%, #C08497 100%); }
+  .demo-typo { background: var(--card); display: flex; align-items: baseline; justify-content: center; gap: 12px; font-family: Charter, Georgia, serif; }
+  .demo-typo b { font-size: 62px; line-height: 92px; letter-spacing: -.02em; }
+  .demo-typo i { color: var(--ink-soft); font-size: .78rem; }
+  .demo-micro { background: var(--paper); display: grid; place-items: center; }
+  .demo-micro button { font: inherit; font-size: .8rem; font-weight: 600; padding: 9px 18px; border-radius: 6px; border: 1px solid var(--navy); background: var(--navy); color: #fff; cursor: pointer; transition: transform .18s, box-shadow .18s; }
+  .demo-micro button:hover, .demo-micro button:focus-visible { transform: translateY(-3px); box-shadow: 0 8px 18px rgba(30,58,95,.35); }
+  @media (prefers-reduced-motion: reduce) { .demo-micro button { transition: none; } }
+  .ex-link { font-size: .78rem; color: var(--ink-soft); margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--line); }
+  .ex-link a { color: var(--navy); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--navy); }
+
+  /* ---------- do / don't ---------- */
+  .dodont { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); margin: 16px 0 6px; }
+  .dodont .col { border-radius: var(--radius); padding: 16px 20px; border: 1px solid var(--line); }
+  .dodont .do { border-top: 3px solid var(--green); }
+  .dodont .dont { border-top: 3px solid var(--bad); }
+  .dodont h4 { margin: 0 0 .6em; font-size: .8rem; text-transform: uppercase; letter-spacing: .1em; }
+  .dodont .do h4 { color: var(--green); } .dodont .dont h4 { color: var(--bad); }
+  .dodont ul { margin: 0; padding-left: 18px; }
+  .dodont li { font-size: .87rem; margin-bottom: .4em; color: var(--ink); }
+  .dodont li span { color: var(--ink-soft); }
+
+  /* ---------- versus ---------- */
+  .duel { border: 1px solid var(--line); border-radius: 8px; margin: 14px 0; overflow: hidden; }
+  .duel .duel-title { padding: 10px 18px; background: var(--slate-soft); font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--slate); }
+  .duel .duel-body { display: grid; grid-template-columns: 1fr auto 1fr; align-items: stretch; }
+  .duel .side { padding: 14px 18px; }
+  .duel .side .verdict { font-size: .66rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; display: block; margin-bottom: 4px; }
+  .duel .side.win .verdict { color: var(--green); }
+  .duel .side.lose .verdict { color: var(--bad); }
+  .duel .side a { font-weight: 700; color: var(--navy); font-size: .95rem; text-decoration: none; border-bottom: 1px solid var(--navy); }
+  .duel .side p { font-size: .82rem; color: var(--ink-soft); margin: 6px 0 0; }
+  .duel .vs { display: grid; place-items: center; font-family: Charter, Georgia, serif; font-style: italic; color: var(--slate); padding: 0 8px; border-left: 1px solid var(--line); border-right: 1px solid var(--line); font-size: .9rem; }
+  @media (max-width: 640px) {
+    .duel .duel-body { grid-template-columns: 1fr; }
+    .duel .vs { border: none; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 4px; }
+  }
+
+  /* ---------- roadmap ---------- */
+  .phase { display: flex; align-items: baseline; gap: 12px; margin: 26px 0 10px; }
+  .phase .ph-name { font-family: Charter, Georgia, serif; font-size: 1.1rem; font-weight: 600; }
+  .phase.p1 .ph-name { color: var(--navy); } .phase.p2 .ph-name { color: var(--wine); }
+  .phase .ph-time { font-size: .78rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+  .sessions { display: grid; gap: 8px; }
+  .session { display: flex; gap: 16px; align-items: flex-start; border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 16px; }
+  .session .s-num { flex-shrink: 0; width: 30px; font-family: Charter, Georgia, serif; font-size: 1.15rem; font-weight: 600; color: var(--slate); font-variant-numeric: tabular-nums; text-align: center; }
+  .session.done { background: var(--green-soft); border-color: transparent; } .session.done .s-num { color: var(--green); }
+  .session.today { border-color: var(--navy); box-shadow: 0 0 0 1px var(--navy); } .session.today .s-num { color: var(--navy); }
+  .session.proj .s-num { color: var(--wine); }
+  .session .s-title { font-weight: 700; font-size: .93rem; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+  .session .s-time { font-size: .74rem; color: var(--ink-soft); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .session .s-desc { font-size: .85rem; color: var(--ink-soft); margin: 2px 0 0; max-width: 68ch; }
+  .badge { font-size: .64rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; border-radius: 3px; padding: 2px 7px; }
+  .badge.done { background: var(--green); color: #fff; }
+  .badge.today { background: var(--navy); color: #fff; }
+
+  .note { background: var(--bronze-soft); border-radius: var(--radius); padding: 12px 18px; margin: 18px 0 4px; font-size: .89rem; }
+  .note strong { color: var(--bronze); }
+
+  .copied-badge {
+    display: inline-block; margin-left: 8px; font-size: .68rem; font-weight: 700;
+    color: var(--green); text-transform: uppercase; letter-spacing: .06em;
+  }
+</style>
+
+<main>
+<header class="hero">
+  <span class="label">Formation vibecoding · Claude Code</span>
+  <h1>Séance 2 — Mise en ligne &amp; design</h1>
+  <p class="sub">Récapitulatif de la première séance, quiz de démarrage, connexion GitHub → Vercel, structure d'une page web et principes de design UI/UX.</p>
+  <div class="hero-meta">
+    <div><span class="k">Avancement</span><span class="v">1 h 30 / 20 h</span></div>
+    <div><span class="k">Aujourd'hui</span><span class="v">Séance 2 · 2 h</span></div>
+    <div><span class="k">Projet final</span><span class="v">Allocreator</span></div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Sommaire">
+  <a href="#recap">1 — Récap séance 1</a>
+  <a href="#quiz">2 — Quiz</a>
+  <a href="#aujourdhui">3 — Aujourd'hui</a>
+  <a href="#uiux">4 — Design UI/UX</a>
+  <a href="#exercice">5 — Exercice bien vs mal</a>
+  <a href="#programme">6 — Programme</a>
+</nav>
+
+<!-- ======================= RÉCAP ======================= -->
+<section id="recap" class="s-teal">
+  <div class="sec-head">
+    <span class="sec-idx">1</span>
+    <div><span class="label">Rappel</span><h2>Ce qu'on a vu à la séance 1</h2></div>
+  </div>
+  <div class="grid cols-2">
+    <div class="card t-wine">
+      <h4><span class="k">Outil local</span>Git</h4>
+      <p>La machine à sauvegardes, installée <strong>sur votre ordinateur</strong>. Chaque étape du projet est enregistrée dans un <strong>commit</strong> — un point de sauvegarde daté. Si on casse quelque chose, on revient au commit précédent.</p>
+    </div>
+    <div class="card t-slate">
+      <h4><span class="k">Plateforme en ligne</span>GitHub</h4>
+      <p>Le coffre-fort <strong>en ligne</strong> : il héberge une copie du projet et tout son historique. Sauvegarde cloud, partage — et le point de départ du déploiement.</p>
+    </div>
+    <div class="card t-navy">
+      <h4><span class="k">Framework</span>Next.js</h4>
+      <p>La technologie avec laquelle Claude construit le site. Un fichier = une page, des composants réutilisables, des images optimisées, un site rapide et bien lu par Google.</p>
+    </div>
+    <div class="card t-teal">
+      <h4><span class="k">Méthode</span>Le bon prompt</h4>
+      <p>Quatre ingrédients : le <strong>contexte</strong> (qui, pour qui), l'<strong>objectif</strong> (ce que le visiteur doit faire), les <strong>contraintes</strong> (couleurs, ton, sections), une <strong>référence</strong> (site ou capture qu'on aime). Puis on itère, une demande à la fois.</p>
+    </div>
+    <div class="card t-bronze">
+      <h4><span class="k">Hébergeur</span>Vercel — à quoi ça sert</h4>
+      <p>Il <strong>met le site en ligne</strong>. Branché sur GitHub, il surveille le projet : à chaque <code>push</code>, il reconstruit le site et le publie sur une vraie URL, en une minute, automatiquement. Le pont entre « ça marche sur mon ordi » et « tout le monde peut le voir ».</p>
+    </div>
+    <div class="card t-green">
+      <h4><span class="k">Vue d'ensemble</span>Le circuit complet</h4>
+      <p>Chaque outil a sa place dans la chaîne — c'est le schéma ci-dessous, qu'on met en pratique aujourd'hui.</p>
+    </div>
+  </div>
+
+  <div class="flow" role="img" aria-label="Circuit : vous et Claude modifiez le code, Git commit puis push, GitHub héberge, Vercel construit, le site est en ligne">
+    <span class="step you"><span class="tool">Vous + Claude</span><b>Modification</b><small>du code, en local</small></span>
+    <span class="arr">→</span>
+    <span class="step git"><span class="tool">Git</span><b>commit</b><small>point de sauvegarde</small></span>
+    <span class="arr">→</span>
+    <span class="step git"><span class="tool">Git</span><b>push</b><small>envoi vers le cloud</small></span>
+    <span class="arr">→</span>
+    <span class="step gh"><span class="tool">GitHub</span><b>Hébergement</b><small>copie + historique</small></span>
+    <span class="arr">→</span>
+    <span class="step vc"><span class="tool">Vercel</span><b>Build</b><small>automatique</small></span>
+    <span class="arr">→</span>
+    <span class="step live"><span class="tool">Résultat</span><b>Site en ligne</b><small>à jour en ~1 min</small></span>
+  </div>
+</section>
+
+<!-- ======================= QUIZ ======================= -->
+<section id="quiz" class="s-wine">
+  <div class="sec-head">
+    <span class="sec-idx">2</span>
+    <div><span class="label">Échauffement</span><h2>Quiz de démarrage</h2></div>
+  </div>
+  <p>À poser à la classe avant de commencer — cliquer pour révéler la réponse.</p>
+
+  <details class="quiz">
+    <summary><span class="q-num">Q1</span>Quelle est la différence entre Git et GitHub ?</summary>
+    <p class="answer"><strong>Git</strong> est le logiciel de sauvegarde installé sur votre ordinateur (commits, historique). <strong>GitHub</strong> est le site web qui héberge une copie du projet en ligne. On peut utiliser Git sans GitHub — l'inverse n'a pas de sens.</p>
+  </details>
+  <details class="quiz">
+    <summary><span class="q-num">Q2</span>Qu'est-ce qu'un commit, et pourquoi en faire souvent ?</summary>
+    <p class="answer">Une <strong>photo datée du projet</strong> avec un message (« ajout de la page tarifs »). En faire souvent = beaucoup de points de sauvegarde : si Claude casse quelque chose, on revient au commit précédent en une phrase.</p>
+  </details>
+  <details class="quiz">
+    <summary><span class="q-num">Q3</span>Que fait la commande « push » ?</summary>
+    <p class="answer">Elle <strong>envoie vos commits locaux vers GitHub</strong> — la synchronisation ordinateur → cloud. « Pull » fait l'inverse : récupérer depuis GitHub.</p>
+  </details>
+  <details class="quiz">
+    <summary><span class="q-num">Q4</span>À quoi sert Vercel dans notre chaîne ?</summary>
+    <p class="answer">C'est <strong>l'hébergeur</strong> : il prend le code sur GitHub, le construit et le publie sur une URL publique. Une fois connecté, chaque push met automatiquement le site à jour en ligne.</p>
+  </details>
+  <details class="quiz">
+    <summary><span class="q-num">Q5</span>Citez les quatre ingrédients d'un bon prompt.</summary>
+    <p class="answer"><strong>Contexte</strong> (le projet, la cible) · <strong>objectif</strong> (ce que la page doit obtenir) · <strong>contraintes</strong> (couleurs, ton, sections, interdits) · <strong>référence</strong> (un exemple ou une capture de ce qu'on aime).</p>
+  </details>
+  <details class="quiz">
+    <summary><span class="q-num">Q6</span>Pourquoi Next.js plutôt qu'une page HTML toute simple ?</summary>
+    <p class="answer">Pages organisées (un fichier = une page), <strong>composants réutilisables</strong>, images optimisées, site rapide et <strong>bien référencé par Google</strong> — et un déploiement en un clic sur Vercel.</p>
+  </details>
+  <details class="quiz">
+    <summary><span class="q-num">Q7</span>Vous voulez changer la couleur d'un bouton, ajouter une page et modifier le menu. Comment le demander à Claude ?</summary>
+    <p class="answer"><strong>En trois demandes séparées</strong>, une à la fois, en vérifiant le résultat entre chaque. Un prompt fourre-tout produit des erreurs difficiles à isoler.</p>
+  </details>
+</section>
+
+<!-- ======================= AUJOURD'HUI ======================= -->
+<section id="aujourdhui" class="s-navy">
+  <div class="sec-head">
+    <span class="sec-idx">3</span>
+    <div><span class="label">Séance 2 · En pratique</span><h2>GitHub → Vercel, puis structure du site</h2></div>
+  </div>
+
+  <h3>Étape 1 — Mettre le site en ligne, en direct</h3>
+  <div class="table-wrap"><table>
+    <tr><th>#</th><th>Action</th><th>Où</th></tr>
+    <tr><td>1</td><td>Se connecter sur vercel.com avec le compte <strong>GitHub</strong> (« Continue with GitHub »)</td><td>vercel.com</td></tr>
+    <tr><td>2</td><td>« Add New → Project », puis <strong>importer le dépôt</strong> du parc de jeux</td><td>Vercel</td></tr>
+    <tr><td>3</td><td>Laisser les réglages par défaut (Vercel reconnaît Next.js) et cliquer <strong>Deploy</strong></td><td>Vercel</td></tr>
+    <tr><td>4</td><td>Récupérer l'URL publique et l'ouvrir sur son téléphone</td><td>Vercel</td></tr>
+    <tr><td>5</td><td>Test clé : demander une petite modification à Claude, push, et regarder le site se mettre à jour seul</td><td>Claude Code</td></tr>
+  </table></div>
+
+  <h3>Étape 2 — Nom de domaine &amp; DNS : la vraie adresse du site</h3>
+  <p>Le site est en ligne, mais sur une URL gratuite du type <code>parc-de-jeux.vercel.app</code> — parfait pour travailler, pas pour une entreprise. Pour une vraie adresse, trois notions :</p>
+  <div class="grid cols-3">
+    <div class="card t-navy">
+      <h4><span class="k">L'adresse</span>Le nom de domaine</h4>
+      <p><code>kidiparc.fr</code> — l'adresse que les clients tapent et retiennent. On ne l'achète pas, on la <strong>loue à l'année</strong> (10-15 € / an environ). Premier arrivé, premier servi.</p>
+    </div>
+    <div class="card t-bronze">
+      <h4><span class="k">La boutique</span>Le registrar</h4>
+      <p>Le marchand de noms de domaine : <strong>OVH</strong> (le grand français), Ionos, Gandi, ou directement Vercel. C'est chez lui qu'on vérifie si le nom est libre, qu'on le réserve et qu'on le renouvelle.</p>
+    </div>
+    <div class="card t-teal">
+      <h4><span class="k">L'annuaire</span>Le DNS</h4>
+      <p>L'annuaire d'Internet : il traduit le nom (<code>kidiparc.fr</code>) en adresse de serveur. Configurer le DNS = dire « ce nom pointe vers Vercel ». Quelques lignes à remplir chez le registrar, Vercel affiche exactement quoi copier.</p>
+    </div>
+  </div>
+  <div class="flow" role="img" aria-label="Circuit du nom de domaine : le visiteur tape l'adresse, le DNS du registrar pointe vers Vercel qui sert le site">
+    <span class="step you"><span class="tool">Visiteur</span><b>kidiparc.fr</b><small>tapé dans le navigateur</small></span>
+    <span class="arr">→</span>
+    <span class="step gh"><span class="tool">Registrar (OVH…)</span><b>DNS</b><small>« ce nom → Vercel »</small></span>
+    <span class="arr">→</span>
+    <span class="step vc"><span class="tool">Vercel</span><b>Serveur</b><small>héberge le site</small></span>
+    <span class="arr">→</span>
+    <span class="step live"><span class="tool">Résultat</span><b>Le site s'affiche</b><small>avec la vraie adresse</small></span>
+  </div>
+  <div class="note"><strong>En pratique :</strong> dans Vercel → Settings → Domains, on saisit son domaine ; Vercel indique les deux enregistrements DNS à recopier chez le registrar (un <code>A</code> et un <code>CNAME</code>). Propagation en quelques minutes à quelques heures, certificat HTTPS automatique. On le fera pour de vrai à la séance 10 avec Allocreator.</div>
+
+  <h3>Étape 3 — Rappel : la structure d'une page web</h3>
+  <p>On continue sur le projet en nommant chaque zone — c'est ce vocabulaire qui rend vos prompts précis.</p>
+  <div class="wireframe" role="img" aria-label="Schéma des sections d'une page : header, hero, features, preuve sociale, tarifs, FAQ, CTA, footer">
+    <div class="wf-row"><div class="wf-block wf-header"><span class="wf-name">Header / Navigation</span><span class="wf-desc"> — logo, menu, bouton d'action. Reste visible au scroll.</span></div></div>
+    <div class="wf-row"><div class="wf-block wf-hero"><span class="wf-name">Hero section</span><br><span class="wf-desc">Titre accrocheur + sous-titre + bouton principal (CTA) + visuel. Cinq secondes pour convaincre. C'est l'« above the fold » : ce qu'on voit sans scroller.</span></div></div>
+    <div class="wf-row wf-cols">
+      <div class="wf-block wf-feat"><span class="wf-name">Features</span><br><span class="wf-desc">3-4 atouts en cartes</span></div>
+      <div class="wf-block wf-feat"><span class="wf-name">Preuve sociale</span><br><span class="wf-desc">avis, chiffres, logos</span></div>
+      <div class="wf-block wf-feat"><span class="wf-name">Tarifs</span><br><span class="wf-desc">offres comparées</span></div>
+    </div>
+    <div class="wf-row"><div class="wf-block"><span class="wf-name">FAQ</span><span class="wf-desc"> — répondre aux objections fréquentes, souvent en accordéon.</span></div></div>
+    <div class="wf-row"><div class="wf-block wf-cta"><span class="wf-name">CTA final</span><br><span class="wf-desc">Dernière invitation à agir : « Réservez votre créneau ». Un seul CTA principal, répété du haut en bas.</span></div></div>
+    <div class="wf-row"><div class="wf-block wf-footer"><span class="wf-name">Footer</span><span class="wf-desc"> — coordonnées, liens légaux, réseaux sociaux, plan du site.</span></div></div>
+  </div>
+</section>
+
+<!-- ======================= UI/UX ======================= -->
+<section id="uiux" class="s-bronze">
+  <div class="sec-head">
+    <span class="sec-idx">4</span>
+    <div><span class="label">Design</span><h2>UI / UX — tendances et bonnes pratiques</h2></div>
+  </div>
+  <p><strong>UI</strong> (interface) = ce que ça montre. <strong>UX</strong> (expérience) = ce que le visiteur vit en l'utilisant. Un beau site où on ne trouve pas le bouton de réservation est un échec d'UX.</p>
+
+  <h3>Les fondamentaux UX — ce que vit le visiteur</h3>
+  <p>Trois « lois » classiques de l'ergonomie et trois réflexes concrets. C'est invisible quand c'est bien fait — et rédhibitoire quand ça ne l'est pas.</p>
+  <div class="grid cols-3">
+    <div class="card t-navy"><h4><span class="k">Loi de Jakob</span>Respecter les conventions</h4><p>Les visiteurs passent leur vie sur d'autres sites : logo en haut à gauche = accueil, panier en haut à droite, menu burger sur mobile. Être original sur le contenu, jamais sur la navigation.</p></div>
+    <div class="card t-navy"><h4><span class="k">Loi de Hick</span>Limiter les choix</h4><p>Plus il y a d'options, plus la décision est lente — ou abandonnée. 5-6 entrées de menu maximum, une action principale par page.</p></div>
+    <div class="card t-navy"><h4><span class="k">Loi de Fitts</span>Des cibles faciles à toucher</h4><p>Plus un bouton est gros et proche, plus vite on l'atteint. Sur mobile : boutons larges, en bas d'écran, à portée de pouce.</p></div>
+    <div class="card t-teal"><h4><span class="k">Parcours</span>Réduire les étapes</h4><p>Chaque clic en plus perd des visiteurs. De l'arrivée à l'objectif (réserver, appeler), viser 3 clics maximum — et supprimer tout ce qui n'y contribue pas.</p></div>
+    <div class="card t-teal"><h4><span class="k">Feedback</span>Toute action a une réponse</h4><p>Un clic doit produire un effet visible : bouton qui s'enfonce, message « Envoyé », page qui confirme. Le silence après un clic = doute = re-clic = frustration.</p></div>
+    <div class="card t-teal"><h4><span class="k">Vitesse</span>3 secondes, pas plus</h4><p>Au-delà de 3 s de chargement, environ la moitié des visiteurs mobiles abandonnent. La performance n'est pas un détail technique, c'est de l'UX.</p></div>
+  </div>
+  <div class="note"><strong>Le test des 5 secondes :</strong> montrer la page 5 secondes à quelqu'un, puis la masquer. S'il ne sait pas dire ce que propose le site, pour qui, et quoi cliquer — le hero est à revoir. À faire en classe sur le site du parc de jeux.</div>
+
+  <h3>Les tendances UI à connaître</h3>
+  <p>Chaque carte montre un aperçu du style, avec un site réel à ouvrir en exemple.</p>
+  <div class="grid cols-3">
+    <div class="card t-navy">
+      <div class="demo demo-bento" role="img" aria-label="Aperçu d'une bento grid : cartes de tailles variées"><div></div><div></div><div></div></div>
+      <h4><span class="k">Layout</span>Bento grids</h4>
+      <p>Des cartes de tailles variées assemblées comme un plateau bento (popularisé par Apple). Idéal pour présenter des features.</p>
+      <p class="ex-link">Exemples : <a href="https://www.apple.com/fr/iphone/" target="_blank" rel="noopener">apple.com</a> (pages produit) · <a href="https://linear.app" target="_blank" rel="noopener">linear.app</a></p>
+    </div>
+    <div class="card t-slate">
+      <div class="demo demo-glass" role="img" aria-label="Aperçu du glassmorphism : carte translucide floutée sur fond coloré"><span></span></div>
+      <h4><span class="k">Matière</span>Glassmorphism</h4>
+      <p>Effet verre dépoli : fonds translucides et flous. Élégant sur les headers et les cartes superposées à une image.</p>
+      <p class="ex-link">Exemple : <a href="https://www.apple.com/fr/macos/" target="_blank" rel="noopener">apple.com/fr/macos</a> (toute l'interface macOS)</p>
+    </div>
+    <div class="card t-slate">
+      <div class="demo demo-neu" role="img" aria-label="Aperçu du neumorphism : boutons en relief doux extrudés du fond"><span></span><span></span></div>
+      <h4><span class="k">Matière</span>Neumorphism</h4>
+      <p>Relief doux « extrudé » : les éléments semblent moulés dans le fond, ombres claires et sombres. À petites doses — les contrastes faibles rendent les boutons peu lisibles.</p>
+      <p class="ex-link">Exemples : <a href="https://dribbble.com/tags/neumorphism" target="_blank" rel="noopener">dribbble.com/tags/neumorphism</a></p>
+    </div>
+    <div class="card t-wine">
+      <div class="demo demo-grad" role="img" aria-label="Aperçu d'un fond en dégradé aurora, teintes voisines bleu-violet"></div>
+      <h4><span class="k">Couleur</span>Dégradés</h4>
+      <p>Fonds « aurora », halos colorés, textes en dégradé. Règle : deux teintes voisines, subtiles — le dégradé criard multicolore fait immédiatement amateur.</p>
+      <p class="ex-link">Exemples : <a href="https://stripe.com" target="_blank" rel="noopener">stripe.com</a> (le hero animé) · <a href="https://linear.app" target="_blank" rel="noopener">linear.app</a></p>
+    </div>
+    <div class="card t-teal">
+      <div class="demo demo-typo" role="img" aria-label="Aperçu grosse typographie : lettres géantes en serif"><b>Aa</b><i>le titre devient le visuel</i></div>
+      <h4><span class="k">Typo</span>Grosse typographie</h4>
+      <p>Des titres XXL qui servent de visuel — la police devient l'identité du site.</p>
+      <p class="ex-link">Exemples : <a href="https://www.awwwards.com/awwwards/collections/typography/" target="_blank" rel="noopener">awwwards.com</a> (collection typographie)</p>
+    </div>
+    <div class="card t-bronze">
+      <div class="demo demo-micro"><button type="button">Survolez-moi</button></div>
+      <h4><span class="k">Mouvement</span>Micro-interactions</h4>
+      <p>Boutons qui réagissent au survol (essayez ci-dessus), apparitions douces au scroll. C'est la sensation « site professionnel ».</p>
+      <p class="ex-link">Exemples : <a href="https://www.framer.com" target="_blank" rel="noopener">framer.com</a> · <a href="https://linear.app" target="_blank" rel="noopener">linear.app</a></p>
+    </div>
+  </div>
+
+  <h3>Choisir ses couleurs selon le type de site</h3>
+  <p>La palette n'est pas une affaire de goût : chaque secteur a ses codes, que le visiteur décode inconsciemment en une seconde.</p>
+  <div class="table-wrap"><table>
+    <tr><th>Type de site</th><th>Palette type</th><th>Pourquoi</th></tr>
+    <tr>
+      <td><strong>E-commerce généraliste</strong></td>
+      <td>Fond neutre + 1 couleur d'action vive<div class="swatches"><span class="sw" style="background:#FFFFFF"></span><span class="sw" style="background:#1C2430"></span><span class="sw" style="background:#E8590C"></span></div></td>
+      <td>Le produit doit ressortir, pas l'interface. Le bouton « Acheter » a une couleur réservée à lui seul.</td>
+    </tr>
+    <tr>
+      <td><strong>Luxe, bijouterie</strong></td>
+      <td>Noir, blanc cassé, doré<div class="swatches"><span class="sw" style="background:#141210"></span><span class="sw" style="background:#F5F1E8"></span><span class="sw" style="background:#B08D3E"></span></div></td>
+      <td>Rareté et élégance : peu de couleurs, beaucoup d'espace, photos travaillées.</td>
+    </tr>
+    <tr>
+      <td><strong>Santé, bien-être</strong></td>
+      <td>Bleus et verts doux<div class="swatches"><span class="sw" style="background:#EAF3F5"></span><span class="sw" style="background:#3D7A8C"></span><span class="sw" style="background:#7FA98D"></span></div></td>
+      <td>Confiance, calme, propreté. Jamais de rouge dominant (associé à l'urgence, au danger).</td>
+    </tr>
+    <tr>
+      <td><strong>Restauration, food</strong></td>
+      <td>Tons chauds : rouges, oranges, crème<div class="swatches"><span class="sw" style="background:#FBF3E4"></span><span class="sw" style="background:#B3402A"></span><span class="sw" style="background:#D98E32"></span></div></td>
+      <td>Les tons chauds stimulent l'appétit ; le bleu, quasi absent de l'alimentaire, le coupe.</td>
+    </tr>
+    <tr>
+      <td><strong>Finance, juridique</strong></td>
+      <td>Bleu marine, gris, blanc<div class="swatches"><span class="sw" style="background:#FFFFFF"></span><span class="sw" style="background:#1E3A5F"></span><span class="sw" style="background:#8A94A3"></span></div></td>
+      <td>Sérieux et stabilité — le bleu est la couleur de la confiance dans quasi toutes les cultures.</td>
+    </tr>
+    <tr>
+      <td><strong>Enfance, loisirs</strong></td>
+      <td>Couleurs vives et franches<div class="swatches"><span class="sw" style="background:#FFC93C"></span><span class="sw" style="background:#E4572E"></span><span class="sw" style="background:#2E86AB"></span></div></td>
+      <td>Énergie et joie — mais 2-3 couleurs maîtrisées et un texte très lisible, pas l'arc-en-ciel. (Notre parc de jeux !)</td>
+    </tr>
+    <tr>
+      <td><strong>Écologie, artisanat</strong></td>
+      <td>Verts, beiges, terre<div class="swatches"><span class="sw" style="background:#F1EDE3"></span><span class="sw" style="background:#4E6E4E"></span><span class="sw" style="background:#8C6A4F"></span></div></td>
+      <td>Nature, authenticité, fait-main. Textures papier et photos naturelles renforcent le message.</td>
+    </tr>
+  </table></div>
+
+  <h3>À faire / à éviter</h3>
+  <div class="dodont">
+    <div class="col do">
+      <h4>À faire</h4>
+      <ul>
+        <li><strong>Hiérarchie claire</strong> <span>— un grand titre, des sous-titres, du texte : l'œil sait où aller</span></li>
+        <li><strong>Espacement généreux</strong> <span>— le blanc est de la respiration ; les sites pro en ont deux fois plus qu'on ne croit</span></li>
+        <li><strong>Deux polices maximum</strong> <span>— et une palette de 3-4 couleurs, les mêmes arrondis partout</span></li>
+        <li><strong>Un seul CTA principal</strong> <span>— répété du hero au footer</span></li>
+        <li><strong>Vérifier sur mobile</strong> <span>— 60-70 % des visites se font sur téléphone</span></li>
+        <li><strong>Contraste lisible</strong> <span>— texte foncé sur fond clair, 16 px minimum</span></li>
+        <li><strong>Vraies photos</strong> <span>— du lieu ou du produit, dès que possible</span></li>
+      </ul>
+    </div>
+    <div class="col dont">
+      <h4>À éviter</h4>
+      <ul>
+        <li><strong>Tout centré, tout en gras</strong> <span>— si tout crie, rien ne s'entend</span></li>
+        <li><strong>Cinq boutons qui se battent</strong> <span>— le visiteur ne sait plus quoi cliquer</span></li>
+        <li><strong>Gris pâle sur blanc, texte minuscule</strong> <span>— illisible = fermé</span></li>
+        <li><strong>L'arc-en-ciel</strong> <span>— six couleurs vives sans logique</span></li>
+        <li><strong>Le look « IA par défaut »</strong> <span>— dégradé violet générique, mêmes polices que tous les sites générés ; nourrir Claude de vraies références</span></li>
+        <li><strong>Les murs de texte</strong> <span>— personne ne lit quinze lignes d'affilée sur un site vitrine</span></li>
+        <li><strong>Les photos de banque d'images</strong> <span>— vues mille fois (poignées de main…)</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= EXERCICE VS ======================= -->
+<section id="exercice" class="s-wine">
+  <div class="sec-head">
+    <span class="sec-idx">5</span>
+    <div><span class="label">Exercice en classe</span><h2>Bien designé vs mal designé</h2></div>
+  </div>
+  <p>Quatre duels de vrais sites, à ouvrir en direct. Pour chaque duel, la classe analyse avec la grille : <strong>hiérarchie ? lisibilité ? couleurs cohérentes ? où est le CTA ? confiance inspirée ?</strong> — puis verdict.</p>
+  <div class="note"><strong>Mode d'emploi des liens :</strong> l'aperçu bloque l'ouverture d'onglets, alors <strong>un clic sur un lien copie l'adresse</strong> (mention « copié » à côté) — collez-la ensuite dans un onglet du navigateur. L'idéal en classe : les huit sites déjà ouverts dans des onglets avant de projeter.</div>
+
+  <div class="duel">
+    <div class="duel-title">Duel 1 · Vente automobile</div>
+    <div class="duel-body">
+      <div class="side lose">
+        <span class="verdict">Contre-exemple</span>
+        <a href="https://www.lingscars.com" target="_blank" rel="noopener">lingscars.com</a>
+        <p>Le site le plus célèbre du « trop » : animations partout, couleurs fluo, zéro hiérarchie. Culte — et volontairement assumé par sa créatrice, ce qui en fait un cas d'école parfait.</p>
+      </div>
+      <div class="vs">vs</div>
+      <div class="side win">
+        <span class="verdict">Référence</span>
+        <a href="https://www.tesla.com" target="_blank" rel="noopener">tesla.com</a>
+        <p>Une photo plein écran, un titre, deux boutons. Hiérarchie totale, zéro distraction : on comprend en deux secondes.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="duel">
+    <div class="duel-title">Duel 2 · E-commerce</div>
+    <div class="duel-body">
+      <div class="side lose">
+        <span class="verdict">Contre-exemple</span>
+        <a href="https://www.arngren.net" target="_blank" rel="noopener">arngren.net</a>
+        <p>Catalogue norvégien légendaire : des centaines de produits collés sans grille, sans espace, sans ordre. L'anti-hiérarchie absolue.</p>
+      </div>
+      <div class="vs">vs</div>
+      <div class="side win">
+        <span class="verdict">Référence</span>
+        <a href="https://www.backmarket.fr" target="_blank" rel="noopener">backmarket.fr</a>
+        <p>Grille propre, une couleur d'action, fiches produit aérées, ton de marque cohérent. Le produit respire.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="duel">
+    <div class="duel-title">Duel 3 · Finance</div>
+    <div class="duel-body">
+      <div class="side lose">
+        <span class="verdict">Contre-exemple</span>
+        <a href="https://www.berkshirehathaway.com" target="_blank" rel="noopener">berkshirehathaway.com</a>
+        <p>Le site de l'une des plus grosses entreprises du monde : une page de liens bruts, design de 1998. Question piège pour la classe : est-ce vraiment un problème pour <em>eux</em> ? (Leur cible ne vient pas pour le design…)</p>
+      </div>
+      <div class="vs">vs</div>
+      <div class="side win">
+        <span class="verdict">Référence</span>
+        <a href="https://stripe.com" target="_blank" rel="noopener">stripe.com</a>
+        <p>La référence mondiale du design SaaS : typographie soignée, dégradés subtils, animations discrètes, hiérarchie impeccable.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="duel">
+    <div class="duel-title">Duel 4 · Petites annonces</div>
+    <div class="duel-body">
+      <div class="side lose">
+        <span class="verdict">Contre-exemple</span>
+        <a href="https://www.craigslist.org" target="_blank" rel="noopener">craigslist.org</a>
+        <p>Des listes de liens bleus, aucune mise en forme. Et pourtant des millions d'utilisateurs — deuxième question piège : simplicité extrême ou négligence ?</p>
+      </div>
+      <div class="vs">vs</div>
+      <div class="side win">
+        <span class="verdict">Référence</span>
+        <a href="https://www.leboncoin.fr" target="_blank" rel="noopener">leboncoin.fr</a>
+        <p>Même métier, en version design : recherche mise en avant, cartes visuelles, navigation par catégories claire.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="note"><strong>Déroulé suggéré (20 min) :</strong> projeter chaque duel 3-4 minutes, faire voter la classe, lister deux défauts et deux qualités par site avec la grille à faire / à éviter. Conclure sur les duels 3 et 4 : un design daté peut « fonctionner » quand la marque est établie — mais pour un nouveau site, la première impression décide en cinq secondes.</div>
+</section>
+
+<!-- ======================= PROGRAMME ======================= -->
+<section id="programme" class="s-green">
+  <div class="sec-head">
+    <span class="sec-idx">6</span>
+    <div><span class="label">Feuille de route</span><h2>Programme des prochaines séances</h2></div>
+  </div>
+  <p>Deux phases dans les 20 heures : d'abord les <strong>cours</strong> sur le site fil-rouge, puis le <strong>projet pratique Allocreator</strong> sur toute la seconde moitié.</p>
+
+  <div class="phase p1"><span class="ph-name">Phase 1 — Cours</span><span class="ph-time">≈ 9 h 30</span></div>
+  <div class="sessions">
+    <div class="session done">
+      <span class="s-num">1</span>
+      <div>
+        <div class="s-title">Démarrage <span class="s-time">1 h 30</span> <span class="badge done">Fait</span></div>
+        <p class="s-desc">Introduction au vibecoding, configuration Git + GitHub, premier prompt : le site de parc de jeux.</p>
+      </div>
+    </div>
+    <div class="session today">
+      <span class="s-num">2</span>
+      <div>
+        <div class="s-title">Mise en ligne &amp; design <span class="s-time">2 h</span> <span class="badge today">Aujourd'hui</span></div>
+        <p class="s-desc">Quiz de rappel, connexion GitHub → Vercel, structure d'une page, tendances UI/UX, exercice bien vs mal designé.</p>
+      </div>
+    </div>
+    <div class="session">
+      <span class="s-num">3</span>
+      <div>
+        <div class="s-title">Construction du site — structure, layout &amp; design <span class="s-time">2 h</span></div>
+        <p class="s-desc">La séance atelier design : composer les sections (hero, features, tarifs, footer), travailler le layout (grilles, colonnes, espacements, alignements), appliquer les fondamentaux UX et une identité visuelle cohérente — via des prompts précis, section par section.</p>
+      </div>
+    </div>
+    <div class="session">
+      <span class="s-num">4</span>
+      <div>
+        <div class="s-title">Git au quotidien &amp; pages <span class="s-time">2 h</span></div>
+        <p class="s-desc">Commits réguliers, revenir en arrière quand ça casse, branches pour tester. Ajout de pages (tarifs, contact) et de composants réutilisables.</p>
+      </div>
+    </div>
+    <div class="session">
+      <span class="s-num">5</span>
+      <div>
+        <div class="s-title">SEO, mobile &amp; formulaires <span class="s-time">2 h</span></div>
+        <p class="s-desc">Les balises qui comptent (<code>title</code>, meta description, un seul <code>h1</code>, hiérarchie Hn, <code>alt</code>, Open Graph), audit SEO par Claude, revue mobile, formulaire de contact qui envoie un vrai email. Clôture de la phase cours : le site fil-rouge est complet.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="phase p2"><span class="ph-name">Phase 2 — Projet Allocreator</span><span class="ph-time">≈ 10 h 30</span></div>
+  <div class="sessions">
+    <div class="session proj">
+      <span class="s-num">6</span>
+      <div>
+        <div class="s-title">Cadrage du projet <span class="s-time">2 h</span></div>
+        <p class="s-desc">Définir Allocreator : cible, objectif, pages, identité visuelle, références. Écriture du prompt fondateur en groupe et génération de la V1.</p>
+      </div>
+    </div>
+    <div class="session proj">
+      <span class="s-num">7</span>
+      <div>
+        <div class="s-title">Construction — structure <span class="s-time">2 h</span></div>
+        <p class="s-desc">Les pages principales et la navigation, en appliquant l'anatomie vue en cours : hero, sections, CTA, footer.</p>
+      </div>
+    </div>
+    <div class="session proj">
+      <span class="s-num">8</span>
+      <div>
+        <div class="s-title">Construction — design &amp; contenu <span class="s-time">2 h</span></div>
+        <p class="s-desc">Identité visuelle, vrais textes, vraies images. Itérations UI/UX avec la grille à faire / à éviter comme référence de relecture.</p>
+      </div>
+    </div>
+    <div class="session proj">
+      <span class="s-num">9</span>
+      <div>
+        <div class="s-title">Features &amp; finitions <span class="s-time">2 h</span></div>
+        <p class="s-desc">Formulaires, interactions, SEO complet (balises, Open Graph), vérification mobile de toutes les pages.</p>
+      </div>
+    </div>
+    <div class="session proj">
+      <span class="s-num">10</span>
+      <div>
+        <div class="s-title">Mise en ligne &amp; bilan <span class="s-time">2 h 30</span></div>
+        <p class="s-desc">Audit final avec Claude (SEO, vitesse, mobile), déploiement Vercel, option nom de domaine. Bonnes pratiques pour continuer en autonomie, bilan de formation.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="note"><strong>Souplesse :</strong> la phase cours peut se compresser si le groupe avance vite — les heures gagnées basculent sur Allocreator. L'essentiel : à la fin, un vrai projet en ligne, construit par la classe.</div>
+</section>
+</main>
+
+<script>
+  // L'aperçu de l'artifact bloque l'ouverture d'onglets : un clic copie l'adresse.
+  document.querySelectorAll('a[target="_blank"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var url = a.getAttribute('href');
+      var showBadge = function () {
+        var prev = a.parentElement.querySelector('.copied-badge');
+        if (prev) prev.remove();
+        var b = document.createElement('span');
+        b.className = 'copied-badge';
+        b.textContent = 'copié ✓';
+        a.insertAdjacentElement('afterend', b);
+        setTimeout(function () { b.remove(); }, 2500);
+      };
+      var fallbackCopy = function () {
+        var ta = document.createElement('textarea');
+        ta.value = url;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); showBadge(); } catch (err) {}
+        ta.remove();
+      };
+      try {
+        navigator.clipboard.writeText(url).then(showBadge, fallbackCopy);
+      } catch (err) {
+        fallbackCopy();
+      }
+    });
+  });
+</script>
